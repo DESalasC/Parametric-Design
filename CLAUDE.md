@@ -186,6 +186,13 @@ ArchiCAD (layers clasificados) → Live Connection GetElements → GH
 29. La topografía maneja dos estados: 'ESTIMADA' (raster público) y 'REAL' (levantamiento). El sistema debe actualizarse dinámicamente cuando el estado cambie a REAL.
 30. **Canvas maestro actual:** `gh-definitions/F1_CONTEXTO_v13.1.ghx` (2026-10-06: recarga por GUID verificada; sección F3 integrada con UNIDADES v02 · VOLUM v08 · MORPH v02 · ACCESOS v02; 339/358 tests pass, 19 desactualizados pendientes de limpieza).
 
+### Uso de context-mode / ctx_execute
+31. **Reducir el uso de tokens con `ctx_execute`.** Cuando un paso cuente, sume, filtre o busque algo en más de ~20 líneas de datos (logs, salida de build/test, JSON/CSV grande, archivos largos, páginas web), use `mcp__plugin_context-mode_context-mode__ctx_execute` e imprima **solo la respuesta**, nunca el dato bruto completo.
+32. **Archivos grandes:** use el parámetro `file` para exponer el archivo al código mediante la variable de entorno `CTX_FILE` (no use `Read`, que se deniega para archivos grandes).
+33. **`intent` para acotar:** cuando el output pueda ser grande, describa en `intent` qué encontrar. La salida completa se indexa y devuelve solo las partes que coinciden; el resto se recupera con `ctx_search`.
+34. **Herramientas normales solo para salida pequeña:** use `Read`, `Bash`, etc. solo cuando el resultado sea corto o para editar archivos.
+35. **Nunca volcar datos brutos:** no pegue salidas de comandos ni contenidos de archivos largos en la conversación; procéselos con `ctx_execute` y reporte solo el resumen.
+
 ### Datos
 30. Archivo POT fuente (geobase): `bd_uaecd.gpkg` - **NO versionado**. Ubicación configurable vía:
     - Variable de entorno `POT_GPKG_PATH` (recomendado)
